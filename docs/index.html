@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>西検リスニング練習（非公式）</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#E2664B">
+<style>
+:root{--paper:#FFFDF6;--cream:#FFF6E6;--ink:#4A382E;--muted:#9c8b7d;--terra:#E2664B;--terra-d:#bb4d36;--teal:#2FB6A8;--teal-d:#1f8d82;--sun:#F4B73E;--sun-d:#d99a1f;--plum:#C25BA0;--ok:#5BA85C;--ok-d:#47894a;--ok-bg:#edf7ec;--ng:#E25C5C;--ng-d:#c24747;--ng-bg:#fdeded;--line:#ecdfce;--shadow:0 8px 24px rgba(120,70,40,.12);
+--bunting:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='30' viewBox='0 0 200 30'%3E%3Cline x1='0' y1='3' x2='200' y2='3' stroke='%23b98a5e' stroke-width='2'/%3E%3Cpolygon points='2,3 38,3 20,27' fill='%23E2664B'/%3E%3Cpolygon points='42,3 78,3 60,27' fill='%23F4B73E'/%3E%3Cpolygon points='82,3 118,3 100,27' fill='%232FB6A8'/%3E%3Cpolygon points='122,3 158,3 140,27' fill='%23F08A6B'/%3E%3Cpolygon points='162,3 198,3 180,27' fill='%23C25BA0'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0;font-family:"Hiragino Maru Gothic ProN","ヒラギノ丸ゴ ProN W4","Hiragino Sans","Yu Gothic",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#FFF6E6 0,#FFFDF6 260px);line-height:1.55;min-height:100vh}
+.bunting{height:30px;background:var(--bunting) repeat-x top}
+.wrap{max-width:640px;margin:0 auto;padding:12px 14px 40px}
+.hero{background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center}
+#mascot{width:74px;height:74px;flex:0 0 auto;overflow:visible;animation:bob 3s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}#mascot.bounce{animation:hop .6s ease}@keyframes hop{0%{transform:translateY(0)}30%{transform:translateY(-16px) rotate(-6deg)}55%{transform:translateY(0)}70%{transform:translateY(-7px)}100%{transform:translateY(0)}}
+#mascot .m-happy,#mascot .m-sad,#mascot .spark,#mascot .drop{display:none}#mascot.happy .m-neutral,#mascot.sad .m-neutral{display:none}#mascot.happy .m-happy,#mascot.happy .spark{display:block}#mascot.sad .m-sad,#mascot.sad .drop{display:block}
+@media (prefers-reduced-motion:reduce){#mascot{animation:none!important}}
+.hero small{display:block;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.04em}
+.hero h1{margin:0;font-size:1.35rem}
+.hero p{margin:2px 0 0;font-size:.8rem;color:var(--muted)}
+h2.sec{font-size:.85rem;color:var(--teal-d);margin:18px 0 8px;letter-spacing:.06em}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);margin:10px 0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:110px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:.95rem;box-shadow:0 3px 0 #ead9c0;cursor:pointer}
+.seg button.on{background:var(--teal);border-color:var(--teal-d);color:#fff;box-shadow:0 3px 0 var(--teal-d)}
+.seg button:active{transform:translateY(2px);box-shadow:none}
+.seg small{display:block;font-weight:600;font-size:.72rem;opacity:.85}
+.btn{display:inline-block;padding:12px 20px;border-radius:16px;border:2px solid var(--terra-d);background:var(--terra);color:#fff;font-weight:800;font-size:1rem;box-shadow:0 4px 0 var(--terra-d);cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--terra-d)}
+.btn.sub{background:#fff;color:var(--teal-d);border-color:var(--teal);box-shadow:0 4px 0 var(--teal)}
+.btn.wide{width:100%;text-align:center}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 10px}
+.seg.grid button{min-width:0;flex:0 0 calc(20% - 7px);padding:8px 0}
+.pill{background:var(--cream);border:2px solid #f0d9a6;border-radius:99px;padding:5px 12px;font-size:.9rem;font-weight:800;box-shadow:0 3px 0 #f0d9a6}
+.bar{height:14px;border-radius:99px;background:#f0e2cf;border:2px solid #e4d2b8;overflow:hidden;flex:1}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--sun),var(--terra));transition:width .4s}
+.audio{display:flex;gap:8px;align-items:center;margin:8px 0 12px}
+.instr{text-align:center;color:var(--ink);font-size:.95rem;font-weight:800;margin:2px 0 10px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{position:relative;border:3px solid var(--line);border-radius:16px;background:#fff;padding:8px 6px 10px;text-align:center;cursor:pointer;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 0 #ead9c0;transition:.12s}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 #ead9c0}
+.opt .num{position:absolute;top:6px;left:8px;background:var(--cream);border-radius:99px;padding:1px 9px;font-weight:900;font-size:1rem}
+.opt img{width:100%;height:auto;max-height:200px;object-fit:contain;border-radius:8px}
+.opts.big{grid-template-columns:1fr}.opts.big .opt{min-height:0}.opts.big .opt img{max-height:420px}.opt .emo{font-size:36px;line-height:1.15}
+.opt.sel{border-color:var(--teal);background:#effaf8;box-shadow:0 4px 0 var(--teal)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg);box-shadow:0 4px 0 var(--ok-d)}
+.opt.ng{border-color:var(--ng);background:var(--ng-bg);box-shadow:0 4px 0 var(--ng-d)}
+.opt.ok::after{content:"正解";position:absolute;top:-10px;right:8px;background:var(--ok);color:#fff;border-radius:99px;padding:1px 8px;font-size:.72rem;font-weight:800}
+.fb{margin:12px 0 4px;font-weight:900;font-size:1.2rem}.fb.ok{color:var(--ok-d)}.fb.ng{color:var(--ng-d)}
+.script{background:var(--cream);border-radius:14px;padding:10px 12px;font-size:.92rem;margin-top:8px}.script p{margin:6px 0}.script .es{font-weight:800}.script .ja{color:var(--muted);display:block;font-size:.85rem}
+.nav{display:flex;gap:10px;margin-top:12px}.nav .btn{flex:1;text-align:center}
+.result h2{margin:0 0 6px;font-size:1.3rem}.big{font-size:2.2rem;font-weight:900;color:var(--terra)}
+.rev{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding:8px 0;font-size:.9rem;gap:8px}
+.rev .mark{font-weight:900;width:1.6em}.rev .ok{color:var(--ok-d)}.rev .ng{color:var(--ng-d)}
+footer{font-size:.72rem;color:var(--muted);margin-top:26px;line-height:1.6}
+.hidden{display:none}
+@media (max-width:420px){.opt{min-height:100px;padding:6px 2px 6px}.opt img{max-height:130px}.opt .emo{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="bunting"></div>
+<div class="wrap">
+<div class="hero"><svg id="mascot" class="idle" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="40" cy="90" rx="8" ry="4.5" fill="#6b4a36"/><ellipse cx="62" cy="90" rx="8" ry="4.5" fill="#6b4a36"/>
+      <path d="M20 58 Q10 54 8 44" fill="none" stroke="#1f8d82" stroke-width="6" stroke-linecap="round"/><path d="M82 58 Q90 62 90 70" fill="none" stroke="#1f8d82" stroke-width="6" stroke-linecap="round"/>
+      <rect x="16" y="30" width="68" height="54" rx="11" fill="#2FB6A8"/><rect x="24" y="36" width="52" height="42" rx="7" fill="#FFFAF0"/><line x1="50" y1="38" x2="50" y2="76" stroke="#ecdfce" stroke-width="1.5"/>
+      <ellipse cx="37" cy="59" rx="5" ry="3.5" fill="#F08A6B" opacity=".5"/><ellipse cx="63" cy="59" rx="5" ry="3.5" fill="#F08A6B" opacity=".5"/>
+      <circle cx="40" cy="52" r="4" fill="#4A382E"/><circle cx="60" cy="52" r="4" fill="#4A382E"/><circle cx="41.5" cy="50.5" r="1.3" fill="#fff"/><circle cx="61.5" cy="50.5" r="1.3" fill="#fff"/>
+      <path class="m-neutral" d="M43 64 Q50 69 57 64" fill="none" stroke="#4A382E" stroke-width="2.6" stroke-linecap="round"/><path class="m-happy" d="M41 62 Q50 75 59 62 Z" fill="#b5462f"/><path class="m-sad" d="M44 67 Q50 62 56 67" fill="none" stroke="#4A382E" stroke-width="2.6" stroke-linecap="round"/>
+      <g transform="rotate(-10 50 26)"><ellipse cx="50" cy="27" rx="22" ry="9" fill="#E2664B"/><path d="M30 27 Q50 14 70 27 Z" fill="#E2664B"/><circle cx="50" cy="15" r="2.6" fill="#bb4d36"/></g>
+      <g class="spark" fill="#F4B73E"><path d="M14 24 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M86 30 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/></g>
+      <path class="drop" d="M76 44 q4 6 0 9 q-4 -3 0 -9z" fill="#2FB6A8"/></svg><div><small>Escucha y elige</small><h1>西検リスニング練習</h1><p>6級・5級 ／ 非公式・無料</p></div></div>
+
+<section id="home">
+  <h2 class="sec">— 級を選ぶ</h2>
+  <div class="card"><div class="seg" id="lv"><button data-l="6" class="on">6級</button><button data-l="5">5級</button></div></div>
+  <h2 class="sec">— セット</h2>
+  <div class="card"><div class="seg" id="sets"></div></div>
+  <h2 class="sec">— モード</h2>
+  <div class="card"><div class="seg" id="mode"><button data-m="practice" class="on">練習<small>1問ごとに答え合わせ</small></button><button data-m="exam">本番風<small>10問解いてから採点</small></button></div></div>
+  <div style="margin-top:14px"><button class="btn wide" id="start">▶ はじめる</button></div>
+  <div class="card" style="margin-top:16px;font-size:.85rem"><b>使い方</b>：会話が2回流れます。会話の内容と<b>もっとも一致する絵</b>を①〜③から<b>タップ</b>して答えます。合格の目安は本試験と同じ70%（7問）。</div>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="top"><span class="pill" id="qnum">第1問</span><div class="bar"><i id="barf"></i></div><span class="pill" id="modep">練習</span><button class="pill" id="listbtn" style="cursor:pointer;border-color:var(--teal)">≡ 一覧</button></div>
+  <div class="card hidden" id="qlist"><div style="font-size:.85rem;color:var(--muted);margin-bottom:6px">問題を選んでジャンプ（○×は解答済み）</div><div class="seg" id="qgrid"></div><div style="margin-top:10px"><button class="btn wide" id="finishnow">📊 ここまでの結果を見る</button></div></div>
+  <div class="card">
+    <div class="audio"><button class="btn" id="play">▶ 会話を聞く（2回）</button><button class="btn sub" id="stop">■</button></div>
+    <audio id="au" preload="auto"></audio>
+    <div class="instr" id="instr">会話の内容ともっとも一致する絵をタップ</div>
+    <div style="text-align:right;margin:-6px 0 6px"><button class="btn sub" id="zoom" style="padding:4px 10px;font-size:.78rem">🔍 絵を大きく</button></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <div id="scr" class="hidden"></div>
+    <div class="nav"><button class="btn sub" id="quit">やめる</button><button class="btn" id="next" disabled>次へ ▶</button></div>
+  </div>
+</section>
+
+<section id="result" class="hidden">
+  <div class="card result"><h2 id="rtitle">結果</h2><div class="big" id="rscore"></div><div id="rmsg" style="font-weight:700"></div>
+    <div id="rlist" style="margin-top:10px"></div>
+    <div class="nav"><button class="btn" id="cont">▶ 続きを解く</button></div><div class="nav"><button class="btn sub" id="again">もう一度</button><button class="btn" id="home2">ホームへ</button></div></div>
+</section>
+
+<footer>スペイン語を教えている現役の大学教員が作った非公式教材です。日本スペイン協会とは無関係で、問題・音声・絵はすべてオリジナル。音声は ElevenLabs（無料枠）で生成。</footer>
+</div>
+<script src="questions.js"></script>
+<script>
+const NUM=["①","②","③"];const $=id=>document.getElementById(id);
+function mood(m){const e=$("mascot");if(!e)return;e.classList.remove("happy","sad","idle","bounce");e.classList.add(m);if(m==="happy"){void e.offsetWidth;e.classList.add("bounce")}}
+let level=6,setNo=1,mode="practice",cur=null,qi=0,ans=[],locked=false;
+function sets(){return SETS.filter(s=>s.level===level)}
+function renderSets(){const el=$("sets");el.innerHTML="";sets().forEach(s=>{const b=document.createElement("button");b.textContent=`セット${s.set}`;const best=store(`best-${level}-${s.set}`);b.innerHTML=`セット${s.set}<small>${best!=null?"最高 "+best+"/"+s.questions.length:"未挑戦"}</small>`;if(s.set===setNo)b.classList.add("on");b.onclick=()=>{setNo=s.set;renderSets()};el.appendChild(b)})}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+$("lv").onclick=e=>{const b=e.target.closest("button");if(!b)return;level=+b.dataset.l;setNo=1;[...$("lv").children].forEach(x=>x.classList.toggle("on",x===b));renderSets()};
+$("mode").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;[...$("mode").children].forEach(x=>x.classList.toggle("on",x===b))};
+function show(id){["home","quiz","result"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0)}
+$("start").onclick=()=>{cur=sets().find(s=>s.set===setNo);qi=0;ans=Array(cur.questions.length).fill(null);$("modep").textContent=mode==="practice"?"練習":"本番風";show("quiz");renderQ()};
+function renderList(){const g=$("qgrid");g.className="seg grid";g.innerHTML=cur.questions.map((x,i)=>{const c=x.order.indexOf("a");const st=ans[i]===null?"":(ans[i]===c?"○":"×");return `<button data-j="${i}" class="${i===qi?"on":""}">${i+1}<small>${st||"未"}</small></button>`}).join("");g.querySelectorAll("button").forEach(b=>b.onclick=()=>{qi=+b.dataset.j;$("qlist").classList.add("hidden");renderQ();if(ans[qi]!==null&&mode!=="exam"){locked=true;reveal()}})}
+function renderQ(){const x=cur.questions[qi],n=cur.questions.length;locked=false;renderList();if(mode!=="review")mood("idle");$("qnum").textContent=`第${qi+1}問 / ${n}`;$("barf").style.width=(qi/n*100)+"%";
+  const au=$("au");au.src=`audio/${x.id}.mp3`;au.load();$("play").textContent="▶ 会話を聞く（2回）";
+  $("fb").textContent="";$("fb").className="fb";$("scr").classList.add("hidden");$("scr").innerHTML="";$("instr").textContent="会話の内容ともっとも一致する絵をタップ";
+  $("next").disabled=true;$("next").textContent=qi===n-1?(mode==="review"?"結果へ戻る":"結果を見る"):"次へ ▶";
+  const o=$("opts");o.innerHTML="";x.order.forEach((k,i)=>{const d=document.createElement("div");d.className="opt";d.dataset.i=i;
+    let inner=x.clock?`<img src="img/${x.id}-${k}.svg" alt="${x.alt[i]}">`:`<img src="img/${x.id}-${k}.png" alt="${x.alt[i]}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'emo',textContent:'${(x.emoji||[])[i]||'🖼️'}'}))">`;
+    d.innerHTML=`<span class="num">${NUM[i]}</span>${inner}`;d.onclick=()=>pick(i);o.appendChild(d)});
+  if(ans[qi]!==null)paint();}
+function pick(i){const x=cur.questions[qi];if(locked||mode==="review")return;ans[qi]=i;if(mode==="practice"){locked=true;reveal()}else{paint();$("next").disabled=false;$("instr").textContent="選び直せます。よければ「次へ」"}}
+function paint(){[...$("opts").children].forEach((d,i)=>d.classList.toggle("sel",ans[qi]===i))}
+function reveal(){const x=cur.questions[qi],c=x.order.indexOf("a"),ok=ans[qi]===c;[...$("opts").children].forEach((d,i)=>{d.classList.remove("sel");if(i===c)d.classList.add("ok");else if(i===ans[qi])d.classList.add("ng")});
+  $("fb").textContent=ok?"¡Muy bien! 正解":"残念。正解は "+NUM[c];mood(ok?"happy":"sad");$("fb").className="fb "+(ok?"ok":"ng");$("instr").textContent="";
+  $("scr").innerHTML=(x.note?`<div class="script" style="background:#fff6e6;border:1px dashed #EBB868">💡 ${x.note}</div>`:"")+`<div class="script">${x.lines.map((l,j)=>`<p><span class="es">${l[0]}: ${l[1]}</span><span class="ja">${x.ja[j][0]}: ${x.ja[j][1]}</span></p>`).join("")}</div>`;$("scr").classList.remove("hidden");$("next").disabled=false;}
+$("next").onclick=()=>{if(mode==="review"){if(qi<cur.questions.length-1){qi++;renderQ();locked=true;reveal()}else{show("result")}return}if(qi<cur.questions.length-1){qi++;renderQ()}else finish()};
+$("quit").onclick=()=>{$("au").pause();show("home");renderSets()};
+$("listbtn").onclick=()=>{$("qlist").classList.toggle("hidden");renderList()};
+$("finishnow").onclick=()=>{$("qlist").classList.add("hidden");finish()};
+function finish(){$("au").pause();const n=cur.questions.length;const done=ans.filter(a=>a!==null).length;const ok=cur.questions.filter((x,i)=>ans[i]===x.order.indexOf("a")).length;if(done===n){const best=store(`best-${level}-${setNo}`);if(best==null||ok>best)store(`best-${level}-${setNo}`,ok)}
+  $("rtitle").textContent=`${cur.title} の結果`;$("rscore").textContent=`${ok} / ${n}`;$("rmsg").textContent=done<n?`${done}問解答（未回答 ${n-done}問）。「続きを解く」で残りへ`:(ok>=Math.ceil(n*0.7)?"合格ライン（70%）達成！":"合格ラインは7問。もう一度聞いてみよう");mood(done===n&&ok>=Math.ceil(n*0.7)?"happy":"idle");$("cont").classList.toggle("hidden",done===n);
+  $("rlist").innerHTML=cur.questions.map((x,i)=>{const c=x.order.indexOf("a"),isok=ans[i]===c;return `<div class="rev"><span class="mark ${ans[i]===null?'':isok?'ok':'ng'}">${ans[i]===null?'－':isok?'○':'×'}</span><span style="flex:1">第${i+1}問　${ans[i]===null?'未回答':'正解 '+NUM[c]+(isok?'':'　あなた '+NUM[ans[i]])}</span><button class="btn sub" style="padding:6px 10px;font-size:.8rem" data-r="${i}">見直す</button></div>`}).join("");
+  $("rlist").querySelectorAll("button").forEach(b=>b.onclick=()=>{qi=+b.dataset.r;mode="review";$("modep").textContent="見直し";show("quiz");renderQ();locked=true;reveal()});
+  show("result")}
+$("again").onclick=()=>{$("start").onclick()};
+$("cont").onclick=()=>{const i=ans.findIndex(a=>a===null);qi=i<0?0:i;mode=$("modep").textContent==="本番風"?"exam":"practice";show("quiz");renderQ()};$("home2").onclick=()=>{show("home");renderSets()};
+const au=$("au"),pb=$("play");pb.onclick=()=>{if(au.paused){au.play();pb.textContent="❚❚ 一時停止"}else{au.pause();pb.textContent="▶ 続きを聞く"}};au.onended=()=>{pb.textContent="▶ もう一度聞く"};$("stop").onclick=()=>{au.pause();au.currentTime=0;pb.textContent="▶ 会話を聞く（2回）"};
+$("zoom").onclick=()=>{const o=$("opts");o.classList.toggle("big");$("zoom").textContent=o.classList.contains("big")?"▦ 絵を並べる":"🔍 絵を大きく"};
+renderSets();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>

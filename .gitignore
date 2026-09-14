@@ -1,0 +1,8 @@
+# 公開リポジトリには docs/（サイト本体）と README だけを入れる
+*
+!.gitignore
+!README.md
+!docs/
+!docs/**
+docs/.DS_Store
+.DS_Store
