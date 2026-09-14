@@ -3,8 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>西検リスニング練習（非公式）</title>
+<title>西検（スペイン語技能検定）6級・5級 リスニング練習｜無料・音声つき・非公式</title>
+<meta name="description" content="スペイン語技能検定（西検）6級・5級のリスニングを、本試験と同じ形式（短い会話を2回聞いて、内容に合う絵を3択）でスマホで練習。各級10問、即時採点、スクリプトと日本語訳つき。スペイン語を教えている現役の大学教員が作った非公式・無料の教材です。">
+<link rel="canonical" href="https://engon-jp.github.io/seiken-listening/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="西検6級・5級 リスニング練習（無料・音声つき）">
+<meta property="og:description" content="会話を2回聞いて絵を3択。本試験と同じ形式を各級10問、スマホで即時採点。現役の大学スペイン語教員が作った非公式教材。">
+<meta property="og:url" content="https://engon-jp.github.io/seiken-listening/">
+<meta property="og:image" content="https://engon-jp.github.io/seiken-listening/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#E2664B">
 <style>
 :root{--paper:#FFFDF6;--cream:#FFF6E6;--ink:#4A382E;--muted:#9c8b7d;--terra:#E2664B;--terra-d:#bb4d36;--teal:#2FB6A8;--teal-d:#1f8d82;--sun:#F4B73E;--sun-d:#d99a1f;--plum:#C25BA0;--ok:#5BA85C;--ok-d:#47894a;--ok-bg:#edf7ec;--ng:#E25C5C;--ng-d:#c24747;--ng-bg:#fdeded;--line:#ecdfce;--shadow:0 8px 24px rgba(120,70,40,.12);
@@ -29,7 +41,7 @@ h2.sec{font-size:.85rem;color:var(--teal-d);margin:18px 0 8px;letter-spacing:.06
 .seg small{display:block;font-weight:600;font-size:.72rem;opacity:.85}
 .btn{display:inline-block;padding:12px 20px;border-radius:16px;border:2px solid var(--terra-d);background:var(--terra);color:#fff;font-weight:800;font-size:1rem;box-shadow:0 4px 0 var(--terra-d);cursor:pointer}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--terra-d)}
-.btn.sub{background:#fff;color:var(--teal-d);border-color:var(--teal);box-shadow:0 4px 0 var(--teal)}
+.btn.sub{background:#fff;color:var(--teal-d);border-color:var(--teal);box-shadow:0 4px 0 var(--teal)}a.btn{text-decoration:none}
 .btn.wide{width:100%;text-align:center}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 10px}
@@ -103,7 +115,8 @@ footer{font-size:.72rem;color:var(--muted);margin-top:26px;line-height:1.6}
 <section id="result" class="hidden">
   <div class="card result"><h2 id="rtitle">結果</h2><div class="big" id="rscore"></div><div id="rmsg" style="font-weight:700"></div>
     <div id="rlist" style="margin-top:10px"></div>
-    <div class="nav"><button class="btn" id="cont">▶ 続きを解く</button></div><div class="nav"><button class="btn sub" id="again">もう一度</button><button class="btn" id="home2">ホームへ</button></div></div>
+    <div class="nav"><button class="btn" id="cont">▶ 続きを解く</button></div><div class="nav"><button class="btn sub" id="again">もう一度</button><button class="btn" id="home2">ホームへ</button></div>
+    <div class="nav"><a class="btn sub" id="share" target="_blank" rel="noopener" style="text-align:center">𝕏 結果をシェア</a></div></div>
 </section>
 
 <footer>スペイン語を教えている現役の大学教員が作った非公式教材です。日本スペイン協会とは無関係で、問題・音声・絵はすべてオリジナル。音声は ElevenLabs（無料枠）で生成。</footer>
@@ -142,6 +155,8 @@ function finish(){$("au").pause();const n=cur.questions.length;const done=ans.fi
   $("rtitle").textContent=`${cur.title} の結果`;$("rscore").textContent=`${ok} / ${n}`;$("rmsg").textContent=done<n?`${done}問解答（未回答 ${n-done}問）。「続きを解く」で残りへ`:(ok>=Math.ceil(n*0.7)?"合格ライン（70%）達成！":"合格ラインは7問。もう一度聞いてみよう");mood(done===n&&ok>=Math.ceil(n*0.7)?"happy":"idle");$("cont").classList.toggle("hidden",done===n);
   $("rlist").innerHTML=cur.questions.map((x,i)=>{const c=x.order.indexOf("a"),isok=ans[i]===c;return `<div class="rev"><span class="mark ${ans[i]===null?'':isok?'ok':'ng'}">${ans[i]===null?'－':isok?'○':'×'}</span><span style="flex:1">第${i+1}問　${ans[i]===null?'未回答':'正解 '+NUM[c]+(isok?'':'　あなた '+NUM[ans[i]])}</span><button class="btn sub" style="padding:6px 10px;font-size:.8rem" data-r="${i}">見直す</button></div>`}).join("");
   $("rlist").querySelectorAll("button").forEach(b=>b.onclick=()=>{qi=+b.dataset.r;mode="review";$("modep").textContent="見直し";show("quiz");renderQ();locked=true;reveal()});
+  const txt=`西検${level}級 リスニング練習（セット${setNo}）${done<n?`途中経過 ${ok}/${done}問`:`${ok}/${n}問 正解${ok>=Math.ceil(n*0.7)?"（合格ライン達成）":""}`}\n#西検 #スペイン語検定`;
+  $("share").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://engon-jp.github.io/seiken-listening/");
   show("result")}
 $("again").onclick=()=>{$("start").onclick()};
 $("cont").onclick=()=>{const i=ans.findIndex(a=>a===null);qi=i<0?0:i;mode=$("modep").textContent==="本番風"?"exam":"practice";show("quiz");renderQ()};$("home2").onclick=()=>{show("home");renderSets()};
