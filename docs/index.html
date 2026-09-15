@@ -95,6 +95,7 @@ footer{font-size:.72rem;color:var(--muted);margin-top:26px;line-height:1.6}
   <div class="card"><div class="seg" id="mode"><button data-m="practice" class="on">練習<small>1問ごとに答え合わせ</small></button><button data-m="exam">本番風<small>10問解いてから採点</small></button></div></div>
   <div style="margin-top:14px"><button class="btn wide" id="start">▶ はじめる</button></div>
   <div class="card" style="margin-top:16px;font-size:.85rem"><b>使い方</b>：会話が2回流れます。会話の内容と<b>もっとも一致する絵</b>を①〜③から<b>タップ</b>して答えます。合格の目安は本試験と同じ70%（7問）。</div>
+  <div class="card" style="font-size:.85rem"><b>作った人のページ（note）</b>：問題の追加やお知らせはこちらに書きます。<a class="notelink" href="https://note.com/engon_jp" target="_blank" rel="noopener" style="color:var(--teal-d);font-weight:800">engon｜西検対策（非公式） →</a></div>
 </section>
 
 <section id="quiz" class="hidden">
@@ -116,7 +117,8 @@ footer{font-size:.72rem;color:var(--muted);margin-top:26px;line-height:1.6}
   <div class="card result"><h2 id="rtitle">結果</h2><div class="big" id="rscore"></div><div id="rmsg" style="font-weight:700"></div>
     <div id="rlist" style="margin-top:10px"></div>
     <div class="nav"><button class="btn" id="cont">▶ 続きを解く</button></div><div class="nav"><button class="btn sub" id="again">もう一度</button><button class="btn" id="home2">ホームへ</button></div>
-    <div class="nav"><a class="btn sub" id="share" target="_blank" rel="noopener" style="text-align:center">𝕏 結果をシェア</a></div></div>
+    <div class="nav"><a class="btn sub" id="share" target="_blank" rel="noopener" style="text-align:center">𝕏 結果をシェア</a></div>
+    <div style="margin-top:12px;font-size:.85rem;color:var(--muted)">もっと解きたい人へ：問題の追加やお知らせは <a class="notelink" href="https://note.com/engon_jp" target="_blank" rel="noopener" style="color:var(--teal-d);font-weight:800">note（engon｜西検対策）</a> に書いています。</div></div>
 </section>
 
 <footer>スペイン語を教えている現役の大学教員が作った非公式教材です。日本スペイン協会とは無関係で、問題・音声・絵はすべてオリジナル。会話文は教員が書き、全問確認しています。</footer>
@@ -165,6 +167,7 @@ $("cont").onclick=()=>{const i=ans.findIndex(a=>a===null);qi=i<0?0:i;mode=$("mod
 const au=$("au"),pb=$("play");pb.onclick=()=>{if(au.paused){au.play();pb.textContent="❚❚ 一時停止"}else{au.pause();pb.textContent="▶ 続きを聞く"}};au.onended=()=>{pb.textContent="▶ もう一度聞く"};$("stop").onclick=()=>{au.pause();au.currentTime=0;pb.textContent="▶ 会話を聞く（2回）"};
 $("zoom").onclick=()=>{const o=$("opts");o.classList.toggle("big");$("zoom").textContent=o.classList.contains("big")?"▦ 絵を並べる":"🔍 絵を大きく"};
 renderSets();
+document.querySelectorAll("a.notelink").forEach(a=>a.addEventListener("click",()=>track("note-click")));
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
 </body>
