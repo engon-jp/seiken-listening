@@ -122,8 +122,10 @@ footer{font-size:.72rem;color:var(--muted);margin-top:26px;line-height:1.6}
 <footer>スペイン語を教えている現役の大学教員が作った非公式教材です。日本スペイン協会とは無関係で、問題・音声・絵はすべてオリジナル。会話文は教員が書き、全問確認しています。</footer>
 </div>
 <script src="questions.js"></script>
+<script data-goatcounter="https://seiken-listening.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 const NUM=["①","②","③"];const $=id=>document.getElementById(id);
+function track(p){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,event:true})}catch(e){}}
 function mood(m){const e=$("mascot");if(!e)return;e.classList.remove("happy","sad","idle","bounce");e.classList.add(m);if(m==="happy"){void e.offsetWidth;e.classList.add("bounce")}}
 let level=6,setNo=1,mode="practice",cur=null,qi=0,ans=[],locked=false;
 function sets(){return SETS.filter(s=>s.level===level)}
@@ -151,12 +153,12 @@ $("next").onclick=()=>{if(mode==="review"){if(qi<cur.questions.length-1){qi++;re
 $("quit").onclick=()=>{$("au").pause();show("home");renderSets()};
 $("listbtn").onclick=()=>{$("qlist").classList.toggle("hidden");renderList()};
 $("finishnow").onclick=()=>{$("qlist").classList.add("hidden");finish()};
-function finish(){$("au").pause();const n=cur.questions.length;const done=ans.filter(a=>a!==null).length;const ok=cur.questions.filter((x,i)=>ans[i]===x.order.indexOf("a")).length;if(done===n){const best=store(`best-${level}-${setNo}`);if(best==null||ok>best)store(`best-${level}-${setNo}`,ok)}
+function finish(){$("au").pause();const n=cur.questions.length;const done=ans.filter(a=>a!==null).length;const ok=cur.questions.filter((x,i)=>ans[i]===x.order.indexOf("a")).length;if(done===n){const best=store(`best-${level}-${setNo}`);if(best==null||ok>best)store(`best-${level}-${setNo}`,ok);if(mode!=="review")track(`finish-${level}-${setNo}-${mode}`)}
   $("rtitle").textContent=`${cur.title} の結果`;$("rscore").textContent=`${ok} / ${n}`;$("rmsg").textContent=done<n?`${done}問解答（未回答 ${n-done}問）。「続きを解く」で残りへ`:(ok>=Math.ceil(n*0.7)?"合格ライン（70%）達成！":"合格ラインは7問。もう一度聞いてみよう");mood(done===n&&ok>=Math.ceil(n*0.7)?"happy":"idle");$("cont").classList.toggle("hidden",done===n);
   $("rlist").innerHTML=cur.questions.map((x,i)=>{const c=x.order.indexOf("a"),isok=ans[i]===c;return `<div class="rev"><span class="mark ${ans[i]===null?'':isok?'ok':'ng'}">${ans[i]===null?'－':isok?'○':'×'}</span><span style="flex:1">第${i+1}問　${ans[i]===null?'未回答':'正解 '+NUM[c]+(isok?'':'　あなた '+NUM[ans[i]])}</span><button class="btn sub" style="padding:6px 10px;font-size:.8rem" data-r="${i}">見直す</button></div>`}).join("");
   $("rlist").querySelectorAll("button").forEach(b=>b.onclick=()=>{qi=+b.dataset.r;mode="review";$("modep").textContent="見直し";show("quiz");renderQ();locked=true;reveal()});
   const txt=`西検${level}級 リスニング練習（セット${setNo}）${done<n?`途中経過 ${ok}/${done}問`:`${ok}/${n}問 正解${ok>=Math.ceil(n*0.7)?"（合格ライン達成）":""}`}\n#西検 #スペイン語検定`;
-  $("share").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://engon-jp.github.io/seiken-listening/");
+  $("share").href="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent("https://engon-jp.github.io/seiken-listening/");$("share").onclick=()=>track("share-x");
   show("result")}
 $("again").onclick=()=>{$("start").onclick()};
 $("cont").onclick=()=>{const i=ans.findIndex(a=>a===null);qi=i<0?0:i;mode=$("modep").textContent==="本番風"?"exam":"practice";show("quiz");renderQ()};$("home2").onclick=()=>{show("home");renderSets()};
