@@ -22,8 +22,36 @@ window.QUESTIONS = [
 {level:5,id:"q5-10",aim:"le＋点過去、gustaron",lines:[["A","¿Qué le regalaste a tu madre?"],["B","Le compré unas flores y un libro. Le gustaron mucho."]],ja:[["A","君は君のお母さんに何をプレゼントしたの？"],["B","僕は彼女に花束と本を買ったよ。彼女はそれらをとても気に入ったよ。"]],order:["a","b","c"],emoji:["💐📖","💐","📖🎂"],alt:["花束と本","花束だけ","本とケーキ"]}
 ];
 
+// セット2
+window.QUESTIONS_SET2 = [
+{level:6,id:"q6-11",aim:"menos cuarto",lines:[["A","¿Qué hora es?"],["B","Son las dos menos cuarto."]],ja:[["A","今何時？"],["B","2時15分前だよ。"]],order:["b","a","c"],clock:true,alt:["2:15","1:45","2:45"]},
+{level:6,id:"q6-12",aim:"estar、encima de、al lado de",lines:[["A","¿Dónde está mi bolso?"],["B","Está encima de la silla, al lado de la puerta."]],ja:[["A","私のバッグはどこにある？"],["B","それは椅子の上にあるよ、ドアの横に。"]],order:["a","b","c"],emoji:["🪑⬆️👜","🪑⬇️👜","🍽️👜"],alt:["椅子の上のバッグ","椅子の下のバッグ","テーブルの上のバッグ"]},
+{level:6,id:"q6-13",aim:"llevar gafas、tener barba、ese",lines:[["A","¿Quién es tu profesor de español?"],["B","Es ese señor. Lleva gafas y tiene barba."]],ja:[["A","君のスペイン語の先生はだれ？"],["B","その男性だよ。彼は眼鏡をかけていて、ひげがあるんだ。"]],order:["b","c","a"],emoji:["👓","🎩","👓🧔"],alt:["眼鏡だけの男性","帽子の男性","眼鏡とひげの男性"]},
+{level:6,id:"q6-14",aim:"cuesta、quince／cincuenta／cinco",lines:[["A","¿Cuánto cuesta este libro?"],["B","Quince euros."],["A","Vale, lo compro."]],ja:[["A","この本はいくらですか？"],["B","15ユーロです。"],["A","わかりました、私はそれを買います。"]],order:["b","a","c"],svg:true,alt:["50 €","15 €","5 €"]},
+{level:6,id:"q6-15",aim:"tener、hijos／hijas、数",lines:[["A","¿Cuántos hijos tiene usted?"],["B","Tengo dos hijas. Tienen cinco y ocho años."]],ja:[["A","あなたには子どもが何人いますか？"],["B","私には娘が2人います。彼女たちは5歳と8歳です。"]],order:["a","b","c"],emoji:["👨👧👧","👨👦👧","👨👧"],alt:["父と女の子2人","父と男の子と女の子","父と女の子1人"]},
+{level:6,id:"q6-16",aim:"limpiar、habitación／cocina",lines:[["A","¿Qué haces los sábados por la mañana?"],["B","Limpio mi habitación. Siempre está muy sucia."]],ja:[["A","君は土曜日の午前中に何をするの？"],["B","僕は僕の部屋を掃除するよ。いつもとても汚いんだ。"]],order:["b","c","a"],emoji:["🍽️🧽","🚗🧽","🛏️🧹"],alt:["台所で皿洗い","家の前で洗車","自分の部屋を掃除"]},
+{level:6,id:"q6-17",aim:"querer ser、cocinero／camarero、cocinar",lines:[["A","¿Qué quieres ser?"],["B","Quiero ser cocinero. Cocino todos los días en casa."]],ja:[["A","君は何になりたいの？"],["B","僕はコックになりたいよ。僕は毎日家で料理するんだ。"]],order:["b","a","c"],emoji:["🍽️🤵","🍳🏠","👨‍🏫"],alt:["ウェイター","家で料理する男性","黒板の前で教える男性"]},
+{level:6,id:"q6-18",aim:"ir a、月の名、hace calor",lines:[["A","¿Cuándo vas a España?"],["B","En agosto. Allí hace mucho calor."]],ja:[["A","君はいつスペインに行くの？"],["B","8月に。あそこはとても暑いよ。"]],order:["a","b","c"],emoji:["🧳☀️","🧳❄️","🧳🌧️"],alt:["スーツケースと太陽","スーツケースと雪","スーツケースと雨"]},
+{level:6,id:"q6-19",aim:"estar、debajo de、siempre",lines:[["A","¿Dónde está el gato?"],["B","Está debajo de la cama. Siempre duerme allí."]],ja:[["A","猫はどこにいる？"],["B","ベッドの下にいるよ。いつもそこで寝るんだ。"]],order:["b","c","a"],emoji:["🛏️⬆️🐈","🍽️⬇️🐈","🛏️⬇️🐈"],alt:["ベッドの上の猫","テーブルの下の猫","ベッドの下の猫"]},
+{level:6,id:"q6-20",aim:"数詞、usted、kilo",lines:[["A","¿Cuántos huevos quiere?"],["B","Seis, por favor. Y un kilo de tomates."]],ja:[["A","あなたは卵をいくつ欲しいですか？"],["B","6個お願いします。それとトマトを1キロ。"]],order:["b","a","c"],emoji:["🥚×12🍅","🥚×6🍅","🥚×6🥔"],alt:["卵12個とトマト","卵6個とトマト","卵6個とジャガイモ"]},
+{level:5,id:"q5-11",aim:"salir の点過去、tardar … en、había",lines:[["A","¿A qué hora saliste ayer del trabajo?"],["B","A las seis. Pero tardé una hora en llegar a casa. Había mucha gente en el metro."]],ja:[["A","昨日君は何時に仕事から出たの？"],["B","6時だよ。でも僕は家に着くのに1時間かかったんだ。地下鉄にはたくさんの人がいたんだ。"]],order:["b","c","a"],clock:true,cap:"Hora de llegada a casa",formula:"退勤 6:00 ＋ 1時間 ＝ 帰宅 7:00",alt:["6:00","5:00","7:00"]},
+{level:5,id:"q5-12",aim:"fuiste／pude、tenía、quedarse",lines:[["A","¿Fuiste al concierto el sábado?"],["B","No, no pude. Tenía mucho trabajo y me quedé en la oficina hasta las diez de la noche."]],ja:[["A","君は土曜日にコンサートに行ったの？"],["B","いや、僕は行けなかったよ。僕は仕事がたくさんあって、夜10時までオフィスにいたんだ。"]],order:["a","b","c"],emoji:["🏢🌙💻","🎤🎶","🛋️😴"],alt:["夜のオフィスで働く男性","コンサートの客席","ソファで眠る男性"]},
+{level:5,id:"q5-13",aim:"usted、de primero／de segundo、注文",lines:[["A","¿Qué quiere comer?"],["B","De primero, una sopa, y de segundo, pescado."],["A","¿Y para beber?"],["B","Agua, por favor."]],ja:[["A","あなたは何を食べたいですか？"],["B","一皿目にスープ、二皿目に魚を。"],["A","それで、飲むものは？"],["B","水をお願いします。"]],order:["b","a","c"],emoji:["🍲🥩💧","🍲🐟💧","🍲🐟🍷"],alt:["スープ・肉・水","スープ・魚・水","スープ・魚・ワイン"]},
+{level:5,id:"q5-14",aim:"100を超える数、más barato、me lo llevo",lines:[["A","¿Cuánto cuesta este bolso?"],["B","Ciento veinte euros. Pero hoy es veinte euros más barato."],["A","Entonces me lo llevo."]],ja:[["A","このバッグはいくらですか？"],["B","120ユーロです。でも今日は20ユーロ割安です。"],["A","では私はそれを買います。"]],order:["a","b","c"],svg:true,cap:"Precio del bolso hoy",formula:"120 € − 20 € ＝ 100 €",alt:["100 €","120 €","140 €"]},
+{level:5,id:"q5-15",aim:"線過去 jugaba と現在 corro、todavía、solo",lines:[["A","¿Todavía juegas al fútbol?"],["B","No. De pequeño jugaba todos los días, pero ahora solo corro por el parque."]],ja:[["A","君はまだサッカーをするの？"],["B","いや。僕は小さいころ毎日していたけど、今は公園を走るだけだよ。"]],order:["b","a","c"],emoji:["⚽","🏃🌳","🏊"],alt:["サッカーをする大人","公園を走る大人","プールで泳ぐ大人"]},
+{level:5,id:"q5-16",aim:"preparó／volvieron、だれがしたか",lines:[["A","¿Quién preparó la cena anoche?"],["B","Mi hermana y yo. Mis padres volvieron muy tarde."]],ja:[["A","昨夜だれが夕食を作ったの？"],["B","僕の姉と僕だよ。僕の両親はとても遅く帰ってきたんだ。"]],order:["b","c","a"],emoji:["👨‍🦳👩‍🦳🍳","👨🍳","👨👩🍳"],alt:["両親が料理","若い男性が一人で料理","若い男女が料理"]},
+{level:5,id:"q5-17",aim:"llegar a tiempo、empezó、minutos tarde",lines:[["A","¿Llegaste a tiempo a la reunión?"],["B","No. La reunión empezó a las nueve y media, pero yo llegué veinte minutos tarde."]],ja:[["A","君は会議に間に合って着いたの？"],["B","いや。会議は9時半に始まったけど、私は20分遅れて着いたの。"]],order:["a","b","c"],clock:true,cap:"Hora de llegada a la reunión",formula:"開始 9:30 ＋ 20分遅れ ＝ 到着 9:50",alt:["9:50","9:30","9:10"]},
+{level:5,id:"q5-18",aim:"talla、solo … queda、me llevo、usted",lines:[["A","¿Tiene esta camisa en la talla grande?"],["B","No, lo siento. Solo nos queda la pequeña. Pero tenemos este jersey en su talla."],["A","Vale, entonces me llevo el jersey."]],ja:[["A","このシャツの大きいサイズはありますか？"],["B","いいえ、すみません。小さいのしか残っていません。でもこのセーターはあなたのサイズがあります。"],["A","わかりました、ではそのセーターを買います。"]],order:["b","a","c"],emoji:["👔🛍️","🧶🛍️","👔🧶🛍️"],alt:["シャツを袋に","セーターを袋に","シャツとセーターを袋に"]},
+{level:5,id:"q5-19",aim:"has ido／se han quedado、con quién",lines:[["A","¿Con quién has ido al cine?"],["B","Con mi hermano y su novia. Mis padres se han quedado en casa."]],ja:[["A","君はだれと映画に行ったの？"],["B","僕の兄と彼の恋人とだよ。僕の両親は家にいたんだ。"]],order:["b","c","a"],emoji:["🎬👨👨","🎬👨👨‍🦳👩‍🦳","🎬👨👨👩"],alt:["若い男性2人","若い男性と両親","若い男性2人と若い女性"]},
+{level:5,id:"q5-20",aim:"usted、現在完了、todavía、doler",lines:[["A","¿Ha tomado ya la medicina?"],["B","Sí, la he tomado esta mañana. Pero todavía me duele mucho la garganta."]],ja:[["A","あなたはもう薬を飲みましたか？"],["B","はい、私は今朝それを飲みました。でもまだ私はのどがとても痛いです。"]],order:["b","a","c"],emoji:["🤕👨‍⚕️","🗣️🤒👨‍⚕️","🤢👨‍⚕️"],alt:["頭を押さえる女性と医師","のどを押さえる女性と医師","お腹を押さえる女性と医師"]}
+];
+
 // セット構造。セットを増やすときは questions を別配列にして SETS に追加する。
+// 問のフィールド: clock/svg=絵が SVG（時計・値札）／cap=絵の下に3枚共通で出すスペイン語キャプション（計算問題）／formula=答え合わせで「🧮 計算」として出す数式1行（計算問題のみ）
+// セットの sub はホームのセット選択に出す短い添え書き（セット1＝入門、セット2＝本番相当）
 window.SETS = [
-  {level:6, set:1, title:"6級 セット1", questions: window.QUESTIONS.filter(x=>x.level===6)},
-  {level:5, set:1, title:"5級 セット1", questions: window.QUESTIONS.filter(x=>x.level===5)}
+  {level:6, set:1, sub:"入門", title:"6級 セット1", questions: window.QUESTIONS.filter(x=>x.level===6)},
+  {level:5, set:1, sub:"入門", title:"5級 セット1", questions: window.QUESTIONS.filter(x=>x.level===5)},
+  {level:6, set:2, sub:"本番相当", title:"6級 セット2", questions: window.QUESTIONS_SET2.filter(x=>x.level===6)},
+  {level:5, set:2, sub:"本番相当", title:"5級 セット2", questions: window.QUESTIONS_SET2.filter(x=>x.level===5)}
 ];
