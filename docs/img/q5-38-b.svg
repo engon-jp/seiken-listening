@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="36 €">
+<rect width="200" height="200" fill="#fff"/>
+<g stroke="#000" stroke-width="3" stroke-linejoin="round" transform="translate(-6 -16)"><rect x="70" y="40" width="34" height="14" rx="3" fill="#9a9a9a"/><path d="M18 116 L18 96 C18 90 22 86 28 86 L46 86 L62 62 L114 62 L132 86 L152 86 C158 86 162 90 162 96 L162 116 Z" fill="#d9d9d9"/><path d="M52 86 L66 68 L86 68 L86 86 Z M92 68 L110 68 L124 86 L92 86 Z" fill="#fff"/><path d="M18 100 H162" stroke="#777"/><circle cx="50" cy="118" r="13" fill="#555"/><circle cx="130" cy="118" r="13" fill="#555"/><circle cx="50" cy="118" r="5" fill="#fff"/><circle cx="130" cy="118" r="5" fill="#fff"/></g>
+<g stroke="#000" stroke-width="3" stroke-linejoin="round"><path d="M128 120 L112 138" fill="none"/><path d="M96 138 H186 V184 H96 L84 161 Z" fill="#fff"/><circle cx="98" cy="161" r="3.5" fill="#fff"/></g>
+<text x="143" y="172" font-size="30" font-weight="700" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">36 €</text>
+</svg>

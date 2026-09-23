@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="70 €">
+<rect width="200" height="200" fill="#fff"/>
+<g stroke="#000" stroke-width="3" stroke-linejoin="round"><g transform="translate(18 -14)"><path d="M26 108 C26 90 36 82 50 82 L74 82 C82 82 86 74 96 74 L108 74 C126 80 136 94 136 108 Z" fill="#9a9a9a"/><rect x="24" y="108" width="114" height="10" rx="4" fill="#555"/></g><path d="M22 112 C22 94 32 86 46 86 L70 86 C78 86 82 78 92 78 L104 78 C122 84 132 98 132 112 Z" fill="#d9d9d9"/><rect x="20" y="112" width="114" height="10" rx="4" fill="#777"/><path d="M76 90 L84 84 M82 96 L92 88 M88 102 L98 94" fill="none"/></g>
+<g stroke="#000" stroke-width="3" stroke-linejoin="round"><path d="M128 120 L112 138" fill="none"/><path d="M96 138 H186 V184 H96 L84 161 Z" fill="#fff"/><circle cx="98" cy="161" r="3.5" fill="#fff"/></g>
+<text x="143" y="172" font-size="30" font-weight="700" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">70 €</text>
+</svg>
