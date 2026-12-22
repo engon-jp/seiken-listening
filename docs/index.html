@@ -192,6 +192,8 @@ window.addEventListener("hashchange",route);window.addEventListener("pageshow",e
 let away=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>36e5&&navigator.onLine&&$("quiz").classList.contains("hidden")&&$("result").classList.contains("hidden"))location.reload()});
 /*pub*/document.querySelectorAll("a.notelink").forEach(a=>a.addEventListener("click",()=>track("note-click")));
 /*endpub*/if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+window.busy=()=>$("home").classList.contains("hidden")&&$("level").classList.contains("hidden");
 </script>
+<script src="update.js?v=1"></script>
 </body>
 </html>

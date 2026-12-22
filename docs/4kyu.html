@@ -134,7 +134,7 @@ const rows=res=>res.map((r,i)=>{const x=byId(r.id),ok=r.a===x.ans;return `<butto
 const IC={home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',practice:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M13 8l3 3"/>',record:'<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>'};
 const V={
 home(){
-  const dn=draft().length;if(S.diagN<DIAG.length)return flags()+head("4級の力試し","非公式・無料")+`<div class="card"><p>10問で、いまの得意と苦手を見つけます。</p><button class="btn" data-act="diag">${dn?`続きから（${Math.min(dn+1,DIAG.length)}問目）`:"力試しを始める"}</button>${dn?'<button class="plain" data-act="diag0">最初からやり直す</button>':""}</div>${standalone()?"":`<p class="note">記録はこの端末の中だけに残ります。ホーム画面に追加してから始めると、記録が消えにくくなります。</p>`}`;
+  const dn=draft().length;if(S.diagN<DIAG.length)return flags()+head("4級の力試し","非公式・無料")+`<div class="card"><p>10問で、いまの得意と苦手を見つけます。</p><button class="btn" data-act="diag">${dn?`続きから（${Math.min(dn+1,DIAG.length)}問目）`:"力試しを始める"}</button>${dn?'<button class="plain" data-act="diag0">最初からやり直す</button>':""}</div>${standalone()?"":`<p class="note">記録はこの端末の中だけに残ります。スマホのホーム画面に追加してから始めると、記録が消えにくくなります。</p>`}`;
   const m=menu(),rest=m.list.slice(m.n),d=daysLeft(),h=habits()[0],end=!rest.length,g=[];
   rest.forEach(r=>{const x=byId(r.id),k=r.t==="r"||r.t==="h"?r.t:r.t+x.g,e=g.find(y=>y.k===k);e?e.c++:g.push({k,t:r.t,g:gen(x.g),c:1})});
   return flags()+head(!m.list.length?"きょうの復習はありません":end?"きょうはここまで":"きょうのメニュー",d>0?`試験まで あと${d}日`:d===0?"きょうが試験日です":"",end?"happy":"")+
@@ -142,7 +142,7 @@ home(){
   :`<div class="card">${g.map(e=>`<div class="row">${e.t==="r"?'<span class="chip" style="background:#FBDD8C">復習</span>':e.t==="h"?'<span class="chip" style="background:#C9D8F2">くせ</span>':chip(e.g)}<b>${e.t==="r"?"もう一度解く問題":e.t==="h"?"まちがえやすい型":e.t==="w"?"いまの弱点":"ほかの問題"}</b><em>${e.c}問</em></div>`).join("")}<button class="btn" data-act="today">${m.n?`続きから（あと${rest.length}問）`:`${rest.length}問を始める`}</button></div>`)+
   (h?`<div class="card"><h2>まちがえ方のくせ</h2><p><span class="mk">${h[0]}</span></p><button class="btn sub" data-act="habit" data-i="0">この型を練習する</button></div>`:"")},
 practice(){const r=due().length;return flags()+head("ジャンル別に練習")+`<div class="card">${GEN.map(g=>{const c=Q.filter(x=>x.g===g.p).length;return `<button class="row" data-act="genre" data-g="${g.p}">${chip(g)}<b class="t">${g.s}</b><em>${c}問 ›</em></button>`}).join("")}</div>${r?`<button class="btn sub" data-act="review">復習だけ解く（${r}問）</button>`:""}<p class="note" style="margin-top:14px">読解・リスニング・模試は準備中です。</p>`},
-record(){const h=habits();return flags()+head("いまの力")+`<div class="card">${bars()}</div><div class="card"><h2>まちがえ方のくせ</h2>${h.length?h.slice(0,3).map(([n,c],i)=>`<button class="row" data-act="habit" data-i="${i}"><b>${n}</b><em>${c}問 ›</em></button>`).join(""):`<p>同じまちがえ方が2問見つかると、ここに出ます。</p>`}</div>${dateCard()}<p class="note">記録はこの端末の中だけに残ります。${standalone()?"ホーム画面のアイコンを消すと、記録も消えることがあります。":""}</p><button class="plain" data-act="erase">4級をはじめからやり直す</button>`},
+record(){const h=habits();return flags()+head("いまの力")+`<div class="card">${bars()}</div><div class="card"><h2>まちがえ方のくせ</h2>${h.length?h.slice(0,3).map(([n,c],i)=>`<button class="row" data-act="habit" data-i="${i}"><b>${n}</b><em>${c}問 ›</em></button>`).join(""):`<p>同じまちがえ方が2問見つかると、ここに出ます。</p>`}</div>${dateCard()}<p class="note">記録はこの端末の中だけに残ります。${standalone()?"アプリを削除すると、記録も消えることがあります。":""}</p><button class="plain" data-act="erase">4級をはじめからやり直す</button>`},
 quiz(){const i=at(),x=now(),look=run.kind==="look",dg=run.kind==="diag",past=run.view!=null,a=past?run.res[i].a:run.a,show=a!==null&&!dg,bad=x.part===3,s=bad&&!dg?run.pick:a,ok=a===x.ans,last=i===run.list.length-1,t=run.list[i].t;
   return `<div class="top"><button class="x" data-act="quit" aria-label="やめる">×</button><div class="bar"><i style="width:${(i+1)/run.list.length*100}%;background:var(--terra)"></i></div><b>${i+1}/${run.list.length}</b></div><div class="why">${chip(gen(x.g))}<span>${t==="r"?"もう一度":t==="h"?"まちがえやすい型":t==="w"?"いまの弱点":""}</span>${i?'<button class="prev" data-act="prev">‹ 前の問題</button>':""}</div>${bad?NEG:`<div class="part">${ASK[x.part]}</div>`}${x.pre?`<div class="jp">${lines(x.pre)}</div>`:""}
   <div class="es q" lang="es">${lines(x.q,t=>t.replace("____",show&&!bad?`<span class="gap f">${x.opts[x.ans]}</span>`:'<span class="gap" role="img" aria-label="空所">&nbsp;</span>'))}</div>
@@ -186,6 +186,8 @@ document.addEventListener("change",e=>{if(e.target.id==="exam"){S.exam=e.target.
 let away=0;document.addEventListener("visibilitychange",()=>{if(document.hidden){away=Date.now();return}if(away&&Date.now()-away>36e5&&navigator.onLine&&view!=="quiz"&&view!=="done")location.reload();else if(view==="home")draw(true)});
 draw();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+window.busy=()=>view==="quiz"||view==="done";
 </script>
+<script src="update.js?v=1"></script>
 </body>
 </html>
