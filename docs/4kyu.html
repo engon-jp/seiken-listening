@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>西検（スペイン語技能検定）4級 筆記の練習｜無料・解説つき・非公式</title>
-<meta name="description" content="スペイン語技能検定（西検）4級の筆記（文法・作文・語彙・会話）をスマホで練習。10問の力試しで弱点を見つけ、毎日の問題を自分に合わせて出します。訳と短い解説つき。スペイン語を教えている現役の大学教員が作った非公式・無料の教材です。">
+<title>西検（スペイン語技能検定）4級 文法・語彙の練習｜無料・解説つき・非公式</title>
+<meta name="description" content="スペイン語技能検定（西検）4級の選択問題（文法・作文・語彙・会話）をスマホで練習。10問の力試しで弱点を見つけ、毎日の問題を自分に合わせて出します。訳と短い解説つき。スペイン語を教えている現役の大学教員が作った非公式・無料の教材です。">
 <link rel="canonical" href="https://engon-jp.github.io/seiken-listening/4kyu.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="西検4級 筆記の練習（無料・解説つき）">
+<meta property="og:title" content="西検4級 文法・語彙の練習（無料・解説つき）">
 <meta property="og:description" content="10問の力試しで弱点を見つけ、毎日の問題を自分に合わせて出します。現役の大学スペイン語教員が作った非公式教材。">
 <meta property="og:url" content="https://engon-jp.github.io/seiken-listening/4kyu.html">
 <meta property="og:image" content="https://engon-jp.github.io/seiken-listening/icon-512.png">
@@ -110,7 +110,7 @@ function answer(x,a,unsure){const d=today(),ok=a===x.ans,b=S.box[x.id];S.log.pus
 /* 部品 */
 const chip=g=>`<span class="chip" style="background:${g.c}">${g.n}</span>`;
 const head=(t,sm="",mood="")=>`<div class="head">${MASCOT.replace('class="mascot"',`class="mascot ${mood}"`)}<div>${sm?`<small>${sm}</small>`:""}<h1>${t}</h1></div></div>`;
-const flags=()=>`<div class="where"><a class="back" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>目次</a><span>4級 筆記</span></div><div class="string" style="--n:${GEN.length}">${GEN.map(g=>{const w=power(g.p),h=w.v*.66;return `<div class="flag"><svg viewBox="0 0 48 70" role="img" aria-label="${g.n} ${label(w)}"><defs><clipPath id="c${g.p}"><path d="M2 0H46V66L24 54L2 66Z"/></clipPath></defs><g clip-path="url(#c${g.p})"><rect width="48" height="70" fill="#fff"/><rect y="${66-h}" width="48" height="${h+4}" fill="${w.n?g.c:"none"}"/></g><path d="M2 0H46V66L24 54L2 66Z" fill="none" stroke="#4A382E" stroke-width="2" ${w.n?"":'stroke-dasharray="4 4"'}/>${w.n?'<path d="M2 19.8H46" stroke="#4A382E" stroke-width="1.6" stroke-dasharray="3 3"/>':""}</svg><span>${g.n}</span></div>`}).join("")}</div>`;
+const flags=()=>`<div class="where"><a class="back" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>目次</a><span>4級 文法・語彙</span></div><div class="string" style="--n:${GEN.length}">${GEN.map(g=>{const w=power(g.p),h=w.v*.66;return `<div class="flag"><svg viewBox="0 0 48 70" role="img" aria-label="${g.n} ${label(w)}"><defs><clipPath id="c${g.p}"><path d="M2 0H46V66L24 54L2 66Z"/></clipPath></defs><g clip-path="url(#c${g.p})"><rect width="48" height="70" fill="#fff"/><rect y="${66-h}" width="48" height="${h+4}" fill="${w.n?g.c:"none"}"/></g><path d="M2 0H46V66L24 54L2 66Z" fill="none" stroke="#4A382E" stroke-width="2" ${w.n?"":'stroke-dasharray="4 4"'}/>${w.n?'<path d="M2 19.8H46" stroke="#4A382E" stroke-width="1.6" stroke-dasharray="3 3"/>':""}</svg><span>${g.n}</span></div>`}).join("")}</div>`;
 const bars=()=>GEN.map(g=>{const w=power(g.p);return `<div class="gr"><div><span>${g.n}</span><span>${label(w)}</span></div><div class="bar g"><i style="width:${w.v}%;background:${g.c}"></i></div></div>`}).join("")+`<p class="note r">点線は合格の目安 70%</p>`;
 const lines=(a,f=t=>t)=>a.map(([w,t])=>`<div class="ln">${w?`<b>${w}</b>`:""}<span>${f(t)}</span></div>`).join("");
 const dateCard=()=>`<div class="card"><label><h2>試験日</h2><input class="date" type="date" id="exam" value="${S.exam}"></label></div>`;
