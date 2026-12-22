@@ -1,2 +1,2 @@
-const C='seiken-v8';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./questions.js','./manifest.json','./icon.svg','./icon-192.png','./apple-touch-icon.png'])))});
-self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request)))});
+const C='seiken-v9';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./questions.js','./manifest.json','./icon.svg','./icon-192.png','./apple-touch-icon.png']).then(()=>c.addAll(['./4kyu.html','./questions-w4.js']).catch(()=>{}))))});
+self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.open(C).then(c=>c.match(e.request)).then(r=>r||caches.match(e.request))))});
